@@ -1,0 +1,135 @@
+{
+  "vehicles": [
+    {
+      "id": "vee-2",
+      "models": [
+        "V2",
+        "V2-long"
+      ],
+      "trace": [
+        "plug",
+        "offer",
+        "entered"
+      ],
+      "simulators": [
+        "bench-Q",
+        "bench-junction"
+      ]
+    },
+    {
+      "id": "vee-4",
+      "models": [
+        "V4"
+      ],
+      "trace": [
+        "plug",
+        "offer",
+        "entered",
+        "resume-token"
+      ],
+      "simulators": [
+        "bench-R",
+        "bench-junction"
+      ]
+    }
+  ],
+  "chargers": [
+    {
+      "id": "es1",
+      "firms": [
+        "8.1",
+        "8.2"
+      ],
+      "trace": [
+        "pilot",
+        "accepted",
+        "ramp",
+        "link-loss"
+      ]
+    },
+    {
+      "id": "es2",
+      "firms": [
+        "9.4"
+      ],
+      "trace": [
+        "pilot",
+        "accepted",
+        "ramp",
+        "resume-token",
+        "link-loss"
+      ]
+    }
+  ],
+  "benches": [
+    {
+      "id": "bench-Q",
+      "wire": [
+        "short",
+        "long"
+      ],
+      "traceSides": [
+        "car",
+        "both"
+      ],
+      "changeSeconds": 24
+    },
+    {
+      "id": "bench-R",
+      "wire": [
+        "long",
+        "drop"
+      ],
+      "traceSides": [
+        "evse",
+        "both"
+      ],
+      "changeSeconds": 41
+    },
+    {
+      "id": "bench-junction",
+      "wire": [
+        "short",
+        "drop"
+      ],
+      "traceSides": [
+        "car",
+        "evse",
+        "both"
+      ],
+      "changeSeconds": 30,
+      "commonRecorder": "bridge1"
+    }
+  ],
+  "observationWindows": [
+    {
+      "bench": "bench-Q",
+      "startT": 160,
+      "endT": 270
+    },
+    {
+      "bench": "bench-R",
+      "startT": 170,
+      "endT": 245
+    },
+    {
+      "bench": "bench-junction",
+      "startT": 170,
+      "endT": 230
+    }
+  ],
+  "firmChanges": [
+    {
+      "evse": "es1",
+      "from": "8.1",
+      "to": "8.2",
+      "changed": [
+        "ramp-after-hold"
+      ],
+      "same": [
+        "pilot",
+        "short-wire-detect"
+      ]
+    }
+  ]
+}

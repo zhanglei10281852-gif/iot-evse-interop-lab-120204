@@ -1,0 +1,123 @@
+{
+  "exercises": [
+    {
+      "id": "r1",
+      "car": "vee-2",
+      "evse": "es1",
+      "firm": "8.1",
+      "bench": "bench-Q",
+      "wire": "short"
+    },
+    {
+      "id": "r2",
+      "car": "vee-2",
+      "evse": "es1",
+      "firm": "8.2",
+      "bench": "bench-Q",
+      "wire": "long"
+    }
+  ],
+  "deviceLog": [
+    {
+      "round": "r1",
+      "side": "car",
+      "session": "h4",
+      "kind": "offer",
+      "t": 31,
+      "amp": 16
+    },
+    {
+      "round": "r1",
+      "side": "evse",
+      "session": "h4",
+      "kind": "accepted",
+      "t": 34,
+      "amp": 16
+    },
+    {
+      "round": "r1",
+      "side": "evse",
+      "session": "h4",
+      "kind": "ramp",
+      "t": 41,
+      "amp": 16
+    },
+    {
+      "round": "r2",
+      "side": "evse",
+      "session": "h4",
+      "kind": "pilot",
+      "t": 89,
+      "amps": [
+        6,
+        32
+      ]
+    },
+    {
+      "round": "r2",
+      "side": "car",
+      "session": "h4",
+      "kind": "offer",
+      "t": 91,
+      "amp": 24
+    },
+    {
+      "round": "r2",
+      "side": "evse",
+      "session": "h4",
+      "kind": "ramp",
+      "t": 93,
+      "amp": 16
+    },
+    {
+      "round": "r2",
+      "side": "car",
+      "session": "h5",
+      "kind": "plug",
+      "t": 101
+    },
+    {
+      "round": "r2",
+      "side": "evse",
+      "session": "h4",
+      "kind": "link-loss",
+      "t": 102
+    }
+  ],
+  "clockErrorMs": {
+    "car": [
+      -7,
+      11
+    ],
+    "evse": [
+      -12,
+      9
+    ]
+  },
+  "requests": [
+    {
+      "id": "deploy-west",
+      "models": [
+        "V2",
+        "V2-long"
+      ],
+      "evse": "es1",
+      "firm": "8.2",
+      "wires": [
+        "short",
+        "long"
+      ]
+    },
+    {
+      "id": "deploy-express",
+      "models": [
+        "V4"
+      ],
+      "evse": "es2",
+      "firm": "9.4",
+      "wires": [
+        "drop"
+      ]
+    }
+  ]
+}
