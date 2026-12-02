@@ -18,3 +18,15 @@ test('会话标号跨轮复用且后轮的采样参数发生分歧', () => {
   assert.equal(new Set(same.map(e => e.round)).size, 2);
   assert.notEqual(same.find(e => e.round === 'r2' && e.kind === 'offer').amp, same.find(e => e.round === 'r2' && e.kind === 'ramp').amp);
 });
+test('两种班次请求可以各自占用时窗，但有共享供电输出', () => {
+  const q = lab.benches.find(b => b.id === 'bench-Q');
+  const j = lab.benches.find(b => b.id === 'bench-junction');
+  assert.equal(q.supply, j.supply);
+  const [short, drop] = ['short', 'drop'].map(wire => lab.trialTypes.find(trial => trial.wire === wire));
+  const qWindow = lab.observationWindows.find(w => w.bench === q.id);
+  const jWindow = lab.observationWindows.find(w => w.bench === j.id);
+  assert(q.changeSeconds + short.dwellSeconds <= qWindow.endT - qWindow.startT);
+  assert(j.changeSeconds + drop.dwellSeconds <= jWindow.endT - jWindow.startT);
+  assert(q.changeSeconds + short.dwellSeconds + j.changeSeconds + drop.dwellSeconds >
+    Math.max(qWindow.endT, jWindow.endT) - Math.min(qWindow.startT, jWindow.startT));
+});

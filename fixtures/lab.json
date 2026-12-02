@@ -72,7 +72,8 @@
         "car",
         "both"
       ],
-      "changeSeconds": 24
+      "changeSeconds": 24,
+      "supply": "branch-lab"
     },
     {
       "id": "bench-R",
@@ -84,7 +85,8 @@
         "evse",
         "both"
       ],
-      "changeSeconds": 41
+      "changeSeconds": 41,
+      "supply": "branch-R"
     },
     {
       "id": "bench-junction",
@@ -98,7 +100,8 @@
         "both"
       ],
       "changeSeconds": 30,
-      "commonRecorder": "bridge1"
+      "commonRecorder": "bridge1",
+      "supply": "branch-lab"
     }
   ],
   "observationWindows": [
@@ -115,7 +118,7 @@
     {
       "bench": "bench-junction",
       "startT": 170,
-      "endT": 230
+      "endT": 268
     },
     {
       "bench": "bench-junction",
