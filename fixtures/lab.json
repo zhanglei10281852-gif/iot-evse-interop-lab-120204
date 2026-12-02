@@ -116,6 +116,11 @@
       "bench": "bench-junction",
       "startT": 170,
       "endT": 230
+    },
+    {
+      "bench": "bench-junction",
+      "startT": 270,
+      "endT": 330
     }
   ],
   "firmChanges": [
@@ -130,6 +135,23 @@
         "pilot",
         "short-wire-detect"
       ]
+    }
+  ],
+  "trialTypes": [
+    {
+      "wire": "short",
+      "dwellSeconds": 28,
+      "trace": "car"
+    },
+    {
+      "wire": "long",
+      "dwellSeconds": 40,
+      "trace": "both"
+    },
+    {
+      "wire": "drop",
+      "dwellSeconds": 54,
+      "trace": "both"
     }
   ]
 }

@@ -12,4 +12,4 @@
 
 `fixtures/lab.json`、`fixtures/handover.json`。
 
-台架字段 models 代表能凭台架标定模拟的车型。wire 是物理线模，traceSides 的 both 指可以做双端抓取，其他值指单端。原始 deviceLog 的 session 由单侧设备给出，可以在不同试验轮复用，t 是设备相对毫秒。offer、accepted 与 ramp 分别是拟用电流、桩接受的协商参数和桩实际记录的输出。requests 由部署方提供，wires 是拟安装需要核验的接法。 observationWindows 的时间为班次相对秒，和帧内毫秒时钟属于不同用途。firmChanges 记录固件提供方确认的行为变更范围。
+台架字段 models 代表能凭台架标定模拟的车型。wire 是物理线模，traceSides 的 both 指可以做双端抓取，其他值指单端。原始 deviceLog 的 session 由单侧设备给出，可以在不同试验轮复用，t 是设备相对毫秒。offer、accepted 与 ramp 分别是拟用电流、桩接受的协商参数和桩实际记录的输出。requests 由部署方提供，wires 是拟安装需要核验的接法。 observationWindows 的时间为班次相对秒，和帧内毫秒时钟属于不同用途。firmChanges 记录固件提供方确认的行为变更范围。 trialTypes 的 dwellSeconds 是稳定观测需要占用台架的时长，换线时间另外计算。
