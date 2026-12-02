@@ -66,7 +66,11 @@
         "steady"
       ],
       "bench": "bench-Q",
-      "rev": "q34"
+      "rev": "q34",
+      "witnessT": [
+        138,
+        177
+      ]
     },
     {
       "id": "permit-52",
@@ -78,7 +82,27 @@
         "steady"
       ],
       "bench": "bench-junction",
-      "rev": "j18"
+      "rev": "j18",
+      "witnessT": [
+        153,
+        193
+      ]
+    },
+    {
+      "id": "permit-73",
+      "car": [
+        "V2"
+      ],
+      "firm": "8.1",
+      "parts": [
+        "steady"
+      ],
+      "bench": "bench-Q",
+      "rev": "q34",
+      "witnessT": [
+        55,
+        98
+      ]
     }
   ],
   "calibrationNote": {

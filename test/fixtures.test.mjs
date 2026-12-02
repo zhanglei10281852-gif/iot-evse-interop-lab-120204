@@ -40,3 +40,10 @@ test('附加运行资料中的设备和时间可相互核对', () => {
   assert.notEqual(apply.boot, late.boot);
   assert(apply.observeAtMs < late.observeAtMs && apply.deviceTimeMs > late.deviceTimeMs);
 });
+test('同一台架同一标定下的两个批准记录跨不同的实测区间', () => {
+  const note=extra.calibrationNote;
+  const permits=extra.certificateScope.filter(item => item.bench===note.bench && item.rev===note.rev);
+  const intersects = item => item.witnessT[0] < note.affectedT[1] && note.affectedT[0] < item.witnessT[1];
+  assert(permits.some(intersects));
+  assert(permits.some(item => !intersects(item)));
+});
