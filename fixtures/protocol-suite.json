@@ -1,0 +1,123 @@
+{
+  "rules": [
+    {
+      "id": "run-2026a",
+      "part": "steady",
+      "appliesTo": {
+        "minA": 6,
+        "maxA": 32,
+        "wires": [
+          "short",
+          "long"
+        ]
+      },
+      "require": [
+        "offer",
+        "accepted",
+        "ramp"
+      ],
+      "stableMs": 160
+    },
+    {
+      "id": "run-2026b",
+      "part": "resume",
+      "appliesTo": {
+        "minA": 6,
+        "maxA": 24,
+        "wires": [
+          "drop"
+        ]
+      },
+      "require": [
+        "link-loss",
+        "resume-token",
+        "entered"
+      ],
+      "maxGapMs": 1300
+    }
+  ],
+  "benchVersions": [
+    {
+      "bench": "bench-Q",
+      "rev": "q34",
+      "calibrationWindow": [
+        0,
+        250
+      ]
+    },
+    {
+      "bench": "bench-junction",
+      "rev": "j18",
+      "calibrationWindow": [
+        0,
+        null
+      ]
+    }
+  ],
+  "certificateScope": [
+    {
+      "id": "permit-48",
+      "car": [
+        "V2",
+        "V2-long"
+      ],
+      "firm": "8.1",
+      "parts": [
+        "steady"
+      ],
+      "bench": "bench-Q",
+      "rev": "q34"
+    },
+    {
+      "id": "permit-52",
+      "car": [
+        "V4"
+      ],
+      "firm": "9.4",
+      "parts": [
+        "steady"
+      ],
+      "bench": "bench-junction",
+      "rev": "j18"
+    }
+  ],
+  "calibrationNote": {
+    "bench": "bench-Q",
+    "rev": "q34",
+    "discoveredAt": 310,
+    "affectedT": [
+      130,
+      192
+    ],
+    "driftMs": [
+      21,
+      45
+    ]
+  },
+  "sampleEvents": [
+    {
+      "deviceTimeMs": 94,
+      "observeAtMs": 121,
+      "side": "car",
+      "boot": "r12",
+      "kind": "offer",
+      "amps": 24
+    },
+    {
+      "deviceTimeMs": 100,
+      "observeAtMs": 142,
+      "side": "evse",
+      "boot": "e33",
+      "kind": "accepted",
+      "amps": 24
+    },
+    {
+      "deviceTimeMs": 93,
+      "observeAtMs": 159,
+      "side": "evse",
+      "boot": "e32",
+      "kind": "ramp",
+      "amps": 16
+    }
+  ]
+}

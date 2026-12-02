@@ -30,3 +30,13 @@ test('两种班次请求可以各自占用时窗，但有共享供电输出', ()
   assert(q.changeSeconds + short.dwellSeconds + j.changeSeconds + drop.dwellSeconds >
     Math.max(qWindow.endT, jWindow.endT) - Math.min(qWindow.startT, jWindow.startT));
 });
+const extra = await read('protocol-suite.json');
+test('附加运行资料中的设备和时间可相互核对', () => {
+  assert(extra.certificateScope.some(cert => cert.bench === extra.calibrationNote.bench && cert.rev === extra.calibrationNote.rev));
+  assert(extra.certificateScope.some(cert => cert.bench !== extra.calibrationNote.bench));
+  const apply = extra.sampleEvents.find(event => event.kind === 'accepted');
+  const late = extra.sampleEvents.at(-1);
+  assert.equal(apply.side, late.side);
+  assert.notEqual(apply.boot, late.boot);
+  assert(apply.observeAtMs < late.observeAtMs && apply.deviceTimeMs > late.deviceTimeMs);
+});
